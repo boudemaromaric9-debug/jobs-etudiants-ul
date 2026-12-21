@@ -39,16 +39,16 @@ function AdminGalerie() {
   });
 
   const itemsQ = useQuery({
+    queryKey: ["admin-gallery"],
     queryFn: async () => {
-  const { data } = await supabase.from("gallery_items" as any).select("*, activities(titre,date_activite)").order("created_at", { ascending: false });
-  const items = data ?? [];
-  items.forEach((it: any) => {
-    if (it.url) {
-      it.signed = `https://fusdsccsbshurstsvwmv.supabase.co/storage/v1/object/public/gallery/${it.url}`;
-    }
-  });
-  return items;
-},
+      const { data, error } = await supabase.from("gallery_items" as any)
+        .select("*, activities(titre,date_activite)").order("created_at", { ascending: false });
+      if (error) throw error;
+      return Promise.all((data ?? []).map(async (item: any) => {
+        const { data: signed } = await supabase.storage.from("gallery").createSignedUrl(item.url, 3600);
+        return { ...item, signed: signed?.signedUrl };
+      }));
+    },
   });
 
   async function upload(e: React.FormEvent) {
@@ -136,3 +136,4 @@ function AdminGalerie() {
     </>
   );
 }
+
