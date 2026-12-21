@@ -1055,3 +1055,16 @@
 @media (prefers-reduced-motion: reduce) {
   .landing-float-card { animation: none; will-change: auto; }
 }
+
+/* Centered university mark and hover-to-pause activity ticker. */
+.activity-logo-watermark {
+  filter: grayscale(1) invert(1) brightness(1.8) contrast(1.3);
+  mix-blend-mode: screen;
+  opacity: .22;
+}
+.landing-marquee:hover .landing-marquee-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing-marquee-track { animation: none !important; }
+}

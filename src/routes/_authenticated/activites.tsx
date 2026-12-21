@@ -193,25 +193,28 @@ function ActivitesPage() {
             const isPast = new Date(a.date_activite) < new Date(new Date().toDateString());
             return (
               <Card key={a.id} className="overflow-hidden">
-                <div className="bg-gradient-hero p-4 text-primary-foreground">
-                  <Badge className="bg-white/20 text-white">{ACTIVITY_TYPES[a.type] ?? a.type}</Badge>
-                  <h3 className="mt-2 font-display text-lg font-bold leading-tight">{a.titre}</h3>
+                <div className="relative isolate overflow-hidden bg-gradient-hero p-4 text-center text-primary-foreground">
+                  <img src="/ul-logo.jpg" alt="" aria-hidden="true" className="activity-logo-watermark pointer-events-none absolute left-1/2 top-1/2 h-28 w-28 -translate-x-1/2 -translate-y-1/2 object-contain" />
+                  <div className="relative z-10">
+                    <Badge className="bg-white/20 text-white">{ACTIVITY_TYPES[a.type] ?? a.type}</Badge>
+                    <h3 className="mt-2 font-display text-lg font-bold leading-tight">{a.titre}</h3>
+                  </div>
                 </div>
-                <CardContent className="space-y-3 p-4">
+                <CardContent className="space-y-3 p-4 text-center">
                   {a.description && <p className="line-clamp-2 text-sm text-muted-foreground">{a.description}</p>}
                   <div className="space-y-1.5 text-sm">
-                    <div className="flex items-center gap-2 text-muted-foreground">
+                    <div className="flex items-center justify-center gap-2 text-muted-foreground">
                       <Calendar className="h-4 w-4" /> {formatDate(a.date_activite)} · {formatTime(a.heure_debut)}–{formatTime(a.heure_fin)}
                     </div>
-                    <div className="flex items-center gap-2 text-muted-foreground">
+                    <div className="flex items-center justify-center gap-2 text-muted-foreground">
                       <MapPin className="h-4 w-4" /> {a.lieu}
                     </div>
-                    <div className="flex items-center gap-2 text-muted-foreground">
+                    <div className="flex items-center justify-center gap-2 text-muted-foreground">
                       <Users className="h-4 w-4" /> {participantCount} / {a.max_participants} inscrits
                       {isFull && <Badge variant="destructive" className="ml-1 text-[10px]">Complet</Badge>}
                     </div>
                   </div>
-                  <div className="flex items-center justify-between border-t border-border pt-3">
+                  <div className="flex flex-wrap items-center justify-center gap-4 border-t border-border pt-3">
                     <div>
                       <div className="text-[10px] uppercase text-muted-foreground">Rémunération</div>
                       <div className="font-display text-lg font-bold text-success">{fcfa(a.remuneration)}</div>
