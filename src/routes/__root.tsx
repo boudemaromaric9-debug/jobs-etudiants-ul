@@ -9,10 +9,12 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 import { Toaster } from "sonner";
+import { ThemeProvider } from "@/components/theme-provider";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { supabase } from "@/integrations/supabase/client";
+import { isSupabaseConfigured } from "@/lib/supabase-config";
 
 function NotFoundComponent() {
   return (
@@ -93,6 +95,7 @@ function RootComponent() {
   const router = useRouter();
 
   useEffect(() => {
+    if (!isSupabaseConfigured) return;
     const { data: sub } = supabase.auth.onAuthStateChange((event) => {
       if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
       router.invalidate();
@@ -102,9 +105,10 @@ function RootComponent() {
   }, [router, queryClient]);
 
   return (
-    <QueryClientProvider client={queryClient}>
+    <ThemeProvider defaultTheme="light"><QueryClientProvider client={queryClient}>
       <Outlet />
       <Toaster richColors position="top-right" />
-    </QueryClientProvider>
+    </QueryClientProvider></ThemeProvider>
   );
 }
+

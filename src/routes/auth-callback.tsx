@@ -1,52 +1,42 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useRef } from "react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { isSupabaseConfigured } from "@/lib/supabase-config";
 
 export const Route = createFileRoute("/auth-callback")({
   component: AuthCallback,
 });
 
 function AuthCallback() {
-  const done = useRef(false);
-
+  const [failed, setFailed] = useState(false);
   useEffect(() => {
-    if (done.current) return;
-    done.current = true;
-
-    const hash = localStorage.getItem("supabase_oauth_hash") || window.location.hash;
-localStorage.removeItem("supabase_oauth_hash");
-
-    console.log("Hash reçu:", hash);
-
-    if (hash && hash.includes("access_token")) {
-      const params = new URLSearchParams(hash.startsWith("#") ? hash.substring(1) : hash);
-      const access_token = params.get("access_token") || "";
-      const refresh_token = params.get("refresh_token") || "";
-      supabase.auth.setSession({ access_token, refresh_token }).then(({ data, error }) => {
-        console.log("Session:", data?.session?.user?.email, error?.message);
-        if (data?.session) {
-          window.location.href = "/dashboard";
-        } else {
-          window.location.href = "/auth";
+    if (!isSupabaseConfigured) { setFailed(true); return; }
+    let cancelled = false;
+    async function finish() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const code = params.get("code");
+        let { data, error } = await supabase.auth.getSession();
+        if (!data.session && code) {
+          const result = await supabase.auth.exchangeCodeForSession(code);
+          data = result.data;
+          error = result.error;
         }
-      });
-    } else {
-      supabase.auth.getSession().then(({ data }) => {
-        if (data.session) {
-          window.location.href = "/dashboard";
-        } else {
-          window.location.href = "/auth";
-        }
-      });
+        if (cancelled) return;
+        if (error || !data.session) { setFailed(true); return; }
+        window.location.replace(params.get("flow") === "signup" ? "/profil" : "/dashboard");
+      } catch {
+        if (!cancelled) setFailed(true);
+      }
     }
+    void finish();
+    return () => { cancelled = true; };
   }, []);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-hero">
-      <div className="text-center text-white">
-        <div className="mb-4 h-8 w-8 animate-spin rounded-full border-4 border-white border-t-transparent mx-auto" />
-        <p>Connexion en cours...</p>
-      </div>
+    <div className="flex min-h-screen items-center justify-center bg-background p-6 text-center">
+      {failed ? <div><p>La connexion n’a pas pu être confirmée.</p><Link to="/auth" className="mt-4 inline-block text-primary underline">Retour à la connexion</Link></div>
+        : <p role="status">Connexion en cours…</p>}
     </div>
   );
 }

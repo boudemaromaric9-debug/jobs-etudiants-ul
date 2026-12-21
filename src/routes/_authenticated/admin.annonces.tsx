@@ -1,3 +1,4 @@
+import { AdminLandingContent } from "@/components/admin-landing-content";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -79,7 +80,9 @@ function AnnoncesAdmin() {
           ))}
           {q.data?.length === 0 && <div className="rounded-xl border border-dashed p-12 text-center text-sm text-muted-foreground">Aucune annonce.</div>}
         </div>
+        <AdminLandingContent />
       </PageContent>
     </>
   );
 }
+

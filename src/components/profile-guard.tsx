@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { ShieldAlert } from "lucide-react";
 
-export function ProfileGuard({ children }: { children: React.ReactNode }) {
+export function ProfileGuard(_props: { children?: React.ReactNode } = {}) {
   return (
     <div className="flex flex-1 flex-col items-center justify-center gap-4 p-8 text-center">
       <div className="rounded-full bg-warning/10 p-4">
