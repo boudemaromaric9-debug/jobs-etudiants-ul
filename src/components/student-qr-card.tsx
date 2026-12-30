@@ -24,13 +24,13 @@ export function StudentQrCard({ userId, name, faculte, niveau }: Props) {
     QRCode.toCanvas(canvasRef.current, payload, {
       width: 240,
       margin: 1,
-      color: { dark: "#0a2540", light: "#ffffff" },
+      color: { dark: "#1f4e3d", light: "#ffffff" },
       errorCorrectionLevel: "H",
     });
     QRCode.toDataURL(payload, {
       width: 1024,
       margin: 2,
-      color: { dark: "#0a2540", light: "#ffffff" },
+      color: { dark: "#1f4e3d", light: "#ffffff" },
       errorCorrectionLevel: "H",
     }).then(setDataUrl);
   }, [payload]);

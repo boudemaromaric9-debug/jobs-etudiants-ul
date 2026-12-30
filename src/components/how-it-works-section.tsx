@@ -12,12 +12,11 @@ export function HowItWorksSection() {
     <section id="fonctionnement" className="scroll-mt-24 py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="mx-auto max-w-2xl text-center">
-          <div className="landing-eyebrow">Fonctionnement</div>
-          <h2 className="mt-3 font-display text-3xl font-bold tracking-tight md:text-5xl">Comment ça marche.</h2>
+          <h2 className="font-display text-3xl font-bold tracking-tight md:text-5xl">Comment ça marche.</h2>
           <p className="mt-4 text-muted-foreground">Quatre étapes pour rejoindre le programme et suivre vos missions.</p>
         </div>
         <div className="relative mt-14">
-          <div aria-hidden="true" className="absolute left-[12.5%] right-[12.5%] top-7 hidden h-px bg-gradient-to-r from-primary via-primary to-accent lg:block" />
+          <div aria-hidden="true" className="absolute left-[12.5%] right-[12.5%] top-7 hidden h-px bg-primary lg:block" />
           <ol className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
             {steps.map(({ icon: Icon, title, description }, index) => (
               <li key={title} className="group relative flex flex-col items-center text-center">

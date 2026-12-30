@@ -1,16 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Menu, Moon, Sun, X } from "lucide-react";
+import { ArrowRight, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { UlLogo } from "@/components/ul-logo";
-import { useTheme } from "@/components/theme-provider";
 import { landingNav } from "@/lib/landing-data";
 
 export function SiteHeader() {
   const headerRef = useRef<HTMLElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [active, setActive] = useState("#programme");
-  const { theme, setTheme } = useTheme();
   useEffect(() => {
     let frame = 0;
     const update = () => {
@@ -64,9 +62,6 @@ export function SiteHeader() {
         <nav aria-label="Navigation mobile" className="flex flex-col gap-3 text-sm font-medium">
           {landingNav.map((item) => <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>{item.label}</a>)}
           <Link to="/classement" onClick={() => setMenuOpen(false)}>Classement</Link>
-          <button type="button" className="text-left" onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>
-            {theme === "dark" ? <Sun className="mr-2 inline size-4" /> : <Moon className="mr-2 inline size-4" />}Changer de thème
-          </button>
           <Button asChild variant="outline"><Link to="/auth" onClick={() => setMenuOpen(false)}>Se connecter</Link></Button>
           <Button asChild><Link to="/auth" search={{ mode: "signup" } as never} onClick={() => setMenuOpen(false)}>S'inscrire</Link></Button>
         </nav>

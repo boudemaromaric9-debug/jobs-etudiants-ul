@@ -280,7 +280,7 @@ function ScannerPage() {
             <div className="grid grid-cols-3 gap-2 text-center text-xs">
               <div className="rounded-md bg-muted p-2"><div className="text-lg font-bold">{counters.total}</div>Inscrits</div>
               <div className="rounded-md bg-green-500/10 p-2 text-green-700"><div className="text-lg font-bold">{counters.checkedIn}</div>Présents</div>
-              <div className="rounded-md bg-blue-500/10 p-2 text-blue-700"><div className="text-lg font-bold">{counters.checkedOut}</div>Sortis</div>
+              <div className="rounded-md bg-primary/10 p-2 text-primary"><div className="text-lg font-bold">{counters.checkedOut}</div>Sortis</div>
             </div>
             <div className="max-h-[460px] space-y-1.5 overflow-y-auto pr-1">
               {(regs.data ?? []).map((r) => {

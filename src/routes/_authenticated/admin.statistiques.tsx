@@ -48,7 +48,7 @@ function StatsAdmin() {
   const byFaculte: Record<string, number> = {};
   d.profs.forEach((p) => { const f = p.faculte || "Non renseigné"; byFaculte[f] = (byFaculte[f] || 0) + 1; });
   const facData = Object.entries(byFaculte).map(([name, value]) => ({ name, value }));
-  const COLORS = ["oklch(0.42 0.16 255)", "oklch(0.62 0.16 155)", "oklch(0.78 0.16 75)", "oklch(0.55 0.12 290)", "oklch(0.58 0.22 25)", "oklch(0.5 0.1 200)"];
+  const COLORS = ["#1f4e3d", "#7c8b80", "#a57c28", "#886f57", "#9e3d34", "#5a626a"];
 
   // Répartition par type
   const byType: Record<string, number> = {};
@@ -94,7 +94,7 @@ function StatsAdmin() {
                   <XAxis dataKey="month" className="text-xs" />
                   <YAxis className="text-xs" allowDecimals={false} />
                   <Tooltip />
-                  <Bar dataKey="activites" fill="oklch(0.42 0.16 255)" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="activites" fill="#1f4e3d" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </CardContent>

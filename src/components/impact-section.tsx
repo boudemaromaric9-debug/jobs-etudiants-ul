@@ -1,32 +1,36 @@
-import { Users, ClipboardCheck, Clock, Wallet } from "lucide-react";
+import { BadgeCheck, ClipboardCheck, Smartphone, Users } from "lucide-react";
 import { CountUp } from "@/components/motion-primitives";
-import { landingImages } from "@/lib/landing-data";
 import { useLandingStats } from "@/lib/landing-queries";
-import { fcfa } from "@/lib/format";
 
 export function ImpactSection() {
-  const q = useLandingStats();
-  const s = q.data;
-  const metrics = s ? [
-    { icon: Users, value: s.active_students, label: "Étudiants actifs" },
-    { icon: ClipboardCheck, value: s.attended_sessions, label: "Participations validées" },
-    { icon: Clock, value: s.hours_worked, label: "Heures validées" },
-  ] : [];
-  return <section id="impact" className="relative isolate scroll-mt-24 overflow-hidden bg-[#0a2540] py-20 text-white sm:py-32">
-    <div className="mx-auto grid max-w-7xl gap-14 px-5 sm:px-8 lg:grid-cols-[1fr_1.1fr] lg:items-center">
-      <div><div className="landing-eyebrow text-amber-200">Notre impact</div>
-        <h2 className="mt-5 font-display text-3xl font-bold sm:text-4xl lg:text-5xl">Les résultats du programme.</h2>
-        <p className="mt-5 max-w-lg text-lg text-white/75">Indicateurs cumulés à partir des participations et paiements enregistrés.</p>
-        {s ? <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-3xl bg-white/15">
-          {metrics.map(({ icon: Icon, value, label }) => <div key={label} className="bg-[#102e49] p-5"><Icon className="size-5 text-amber-200" /><dt className="mt-3 text-sm text-white/75">{label}</dt><dd className="mt-1 text-3xl font-bold">{Number.isInteger(value) ? <CountUp value={value} /> : value.toLocaleString("fr-FR")}</dd></div>)}
-          <div className="bg-[#102e49] p-5"><Wallet className="size-5 text-amber-200" /><dt className="mt-3 text-sm text-white/75">Versé aux étudiants</dt><dd className="mt-1 text-xl font-bold">{fcfa(s.student_payments)}</dd></div>
-        </dl> : <p className="mt-6 text-white/75">{q.isError ? "Indicateurs momentanément indisponibles." : "Indicateurs en attente de données."}</p>}
+  const query = useLandingStats();
+  const stats = query.data;
+  const indicators = stats ? [
+    { icon: Users, value: stats.active_students, label: "Étudiants actifs" },
+    { icon: ClipboardCheck, value: stats.attended_sessions, label: "Participations validées" },
+    { icon: BadgeCheck, value: stats.open_activities, label: "Missions ouvertes" },
+  ] : null;
+  const commitments = [
+    { icon: ClipboardCheck, title: "Missions encadrées", text: "Chaque participation est suivie par une équipe du programme." },
+    { icon: Smartphone, title: "Paiement Mobile Money", text: "Les modalités de rémunération sont précisées pour chaque mission." },
+    { icon: BadgeCheck, title: "Attestation officielle", text: "L’engagement étudiant peut être reconnu par le programme." },
+  ];
+
+  return <section id="impact" className="scroll-mt-24 bg-[#1f4e3d] py-20 text-white sm:py-28">
+    <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <div className="max-w-3xl">
+        <h2 className="font-display text-3xl font-bold sm:text-4xl lg:text-5xl">Un campus plus propre, un engagement reconnu.</h2>
+        <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg">Des missions utiles à la communauté étudiante, organisées dans un cadre clair et suivies par le programme.</p>
       </div>
-      <div className="relative min-h-[320px] overflow-hidden rounded-[2rem] ring-1 ring-white/20 lg:min-h-[480px]">
-        <img src={landingImages.litter} alt="Illustration de l’entretien du campus" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
-      </div>
+      {indicators ? <dl className="mt-10 grid gap-3 md:grid-cols-3">
+        {indicators.map(({ icon: Icon, value, label }) => <div key={label} className="rounded-xl border border-white/20 bg-white/8 p-6">
+          <Icon aria-hidden="true" className="size-5 text-white/80" /><dt className="mt-5 text-sm text-white/80">{label}</dt><dd className="mt-1 font-display text-4xl font-bold">{Number.isInteger(value) ? <CountUp value={value} /> : value.toLocaleString("fr-FR")}</dd>
+        </div>)}
+      </dl> : <div className="mt-10 grid gap-3 md:grid-cols-3">
+        {commitments.map(({ icon: Icon, title, text }) => <article key={title} className="rounded-xl border border-white/20 bg-white/8 p-6">
+          <Icon aria-hidden="true" className="size-5 text-white/80" /><h3 className="mt-5 font-display text-xl font-semibold">{title}</h3><p className="mt-2 text-sm leading-relaxed text-white/80">{text}</p>
+        </article>)}
+      </div>}
     </div>
   </section>;
 }
-
-

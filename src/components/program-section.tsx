@@ -10,8 +10,8 @@ export function ProgramSection() {
   const stats = useLandingStats();
   return <section id="programme" className="scroll-mt-24 py-20 sm:py-32">
     <div className="mx-auto max-w-7xl px-5 sm:px-8">
-      <div className="max-w-2xl"><div className="landing-eyebrow">Le programme</div>
-        <h2 className="mt-5 font-display text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">Pensé pour la simplicité <span className="text-muted-foreground">et la transparence.</span></h2>
+      <div className="max-w-2xl">
+        <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">Pensé pour la simplicité <span className="text-muted-foreground">et la transparence.</span></h2>
         <p className="mt-4 text-muted-foreground">Une plateforme qui valorise l’engagement étudiant avec un suivi des missions et des rémunérations.</p>
       </div>
       <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -26,8 +26,8 @@ export function ProgramSection() {
         </article>)}
         <article className="rounded-3xl border border-border bg-card p-7 shadow-card">
           <h3 className="text-sm text-muted-foreground">Missions cette semaine</h3>
-          <p className="mt-2 font-display text-3xl font-bold">{stats.data?.weekly_activities ?? "—"}</p>
-          <p className="mt-2 text-sm text-muted-foreground">Missions ouvertes, fermées ou terminées cette semaine.</p>
+          <p className="mt-2 font-display text-xl font-bold">{stats.data ? stats.data.weekly_activities : "Selon le calendrier universitaire"}</p>
+          <p className="mt-2 text-sm text-muted-foreground">Missions ouvertes, clôturées ou terminées cette semaine.</p>
         </article>
       </div>
     </div>
